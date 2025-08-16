@@ -3,468 +3,348 @@
 @section('title', 'Teacher Dashboard')
 
 @section('content')
-<div class="space-y-6">
-    <!-- Top Header Section -->
-    <div class="relative overflow-hidden rounded-2xl">
-        <div class="absolute inset-0 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 opacity-90"></div>
-        <div class="relative px-4 sm:px-6 lg:px-8 py-12">
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-emerald-50 to-blue-50">
+    <!-- Welcome Hero Section -->
+    <div class="relative overflow-hidden bg-gradient-to-r from-emerald-600 via-blue-600 to-purple-600 rounded-3xl mx-6 mt-6 mb-8">
+        <div class="absolute inset-0 bg-black opacity-20"></div>
+        <div class="absolute inset-0">
+            <svg class="absolute right-0 top-0 h-full w-64 text-white opacity-10" fill="currentColor" viewBox="0 0 100 100">
+                <path d="M0,0 L50,50 L0,100 Z"/>
+            </svg>
+        </div>
+        <div class="relative px-8 py-12">
             <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-6">
-                    <div class="h-20 w-20 bg-white bg-opacity-20 rounded-2xl flex items-center justify-center backdrop-blur-sm">
-                        <svg class="h-10 w-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="text-4xl font-bold text-white mb-2">Welcome back, {{ Auth::user()->name }}!</h1>
-                        <div class="flex items-center space-x-4 text-blue-100">
-                            <span class="px-3 py-1 bg-white bg-opacity-20 rounded-full text-sm font-medium">
-                                {{ $teacher->qualification ?? 'Teacher' }}
-                            </span>
-                            <span>•</span>
-                            <span>{{ $teacher->subject_specialty ?? 'General Education' }}</span>
-                        </div>
-                        <div class="flex items-center mt-3 text-sm text-blue-100">
-                            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="bg-white bg-opacity-20 p-3 rounded-2xl mr-4 backdrop-blur-sm">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                             </svg>
-                            Last login: {{ Auth::user()->last_login_at ? Auth::user()->last_login_at->format('M j, Y g:i A') : 'First time login' }}
+                        </div>
+                        <div>
+                            <h1 class="text-4xl font-bold text-white mb-2">
+                                Good {{ date('H') < 12 ? 'Morning' : (date('H') < 18 ? 'Afternoon' : 'Evening') }}, {{ Auth::user()->name }}! 🌟
+                            </h1>
+                            <p class="text-xl text-blue-100">
+                                Ready to inspire minds today? Let's make learning magical!
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-6 text-white/90">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                            </svg>
+                            {{ now()->format('l, F j, Y') }}
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            Academic Term: {{ $currentTerm->name ?? 'Not Set' }}
                         </div>
                     </div>
                 </div>
-                <div class="hidden lg:block text-right">
-                    <div class="text-blue-100 text-sm mb-1">{{ now()->format('l, F j, Y') }}</div>
-                    <div class="text-3xl font-bold text-white">{{ now()->format('g:i A') }}</div>
-                    <div class="mt-2">
-                        <span class="px-3 py-1 bg-green-400 bg-opacity-90 text-green-900 rounded-full text-xs font-semibold">
-                            Online
-                        </span>
+                <div class="hidden lg:block">
+                    <div class="glass rounded-2xl p-6 text-center backdrop-blur-md">
+                        <div class="text-3xl font-bold text-white mb-1">{{ $totalStudents }}</div>
+                        <div class="text-sm text-blue-100">Your Students</div>
+                        <div class="text-lg font-semibold text-emerald-200 mt-2">{{ count($myClasses) }} Classes</div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Main Content -->
-    <div class="px-4 sm:px-6 lg:px-8 pb-12">
-        <!-- Stats Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <!-- Total Classes -->
-            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden transform hover:scale-105 transition-all duration-300">
-                <div class="p-6">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-sm font-medium text-gray-600 mb-1">Total Classes</p>
-                            <p class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                                {{ $stats['total_classes'] ?? 0 }}
-                            </p>
-                        </div>
-                        <div class="h-14 w-14 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <svg class="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="mt-4 flex items-center">
-                        <span class="flex items-center text-xs text-green-600 bg-green-50 px-2 py-1 rounded-full">
-                            <svg class="h-3 w-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12"></path>
-                            </svg>
-                            Active
-                        </span>
-                    </div>
-                </div>
-            </div>
-
+    <!-- Teacher Stats Grid -->
+    <div class="px-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <!-- Total Students -->
-            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden transform hover:scale-105 transition-all duration-300">
+            <div class="card-base card-hover group">
                 <div class="p-6">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-sm font-medium text-gray-600 mb-1">Total Students</p>
-                            <p class="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
-                                {{ $stats['total_students'] ?? 0 }}
+                            <p class="text-sm font-medium text-gray-600 mb-1">My Students</p>
+                            <p class="text-3xl font-bold text-gray-900">{{ $totalStudents }}</p>
+                            <p class="text-sm text-emerald-600 mt-2 flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                Across {{ count($myClasses) }} classes
                             </p>
                         </div>
-                        <div class="h-14 w-14 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <svg class="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                        <div class="bg-gradient-to-br from-emerald-400 to-emerald-600 p-3 rounded-2xl group-hover:scale-110 transition-transform duration-200">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
                             </svg>
                         </div>
-                    </div>
-                    <div class="mt-4 flex items-center">
-                        <span class="flex items-center text-xs text-blue-600 bg-blue-50 px-2 py-1 rounded-full">
-                            <svg class="h-3 w-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                            </svg>
-                            Enrolled
-                        </span>
                     </div>
                 </div>
             </div>
 
-            <!-- Class Teacher Classes -->
-            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden transform hover:scale-105 transition-all duration-300">
+            <!-- Subjects Teaching -->
+            <div class="card-base card-hover group">
                 <div class="p-6">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-sm font-medium text-gray-600 mb-1">As Class Teacher</p>
-                            <p class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                                {{ $stats['class_teacher_classes'] ?? 0 }}
+                            <p class="text-sm font-medium text-gray-600 mb-1">Subjects</p>
+                            <p class="text-3xl font-bold text-gray-900">{{ count($mySubjects) }}</p>
+                            <p class="text-sm text-blue-600 mt-2 flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                Teaching this term
                             </p>
                         </div>
-                        <div class="h-14 w-14 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <svg class="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        <div class="bg-gradient-to-br from-blue-400 to-blue-600 p-3 rounded-2xl group-hover:scale-110 transition-transform duration-200">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                             </svg>
                         </div>
-                    </div>
-                    <div class="mt-4 flex items-center">
-                        <span class="flex items-center text-xs text-purple-600 bg-purple-50 px-2 py-1 rounded-full">
-                            <svg class="h-3 w-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
-                            </svg>
-                            Leading
-                        </span>
                     </div>
                 </div>
             </div>
 
-            <!-- Total Subjects -->
-            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden transform hover:scale-105 transition-all duration-300">
+            <!-- Grades Submitted -->
+            <div class="card-base card-hover group">
                 <div class="p-6">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-sm font-medium text-gray-600 mb-1">Subjects Teaching</p>
-                            <p class="text-3xl font-bold bg-gradient-to-r from-orange-600 to-yellow-600 bg-clip-text text-transparent">
-                                {{ $stats['total_subjects'] ?? 0 }}
+                            <p class="text-sm font-medium text-gray-600 mb-1">Grades This Term</p>
+                            <p class="text-3xl font-bold text-gray-900">{{ $gradesCount }}</p>
+                            <p class="text-sm text-purple-600 mt-2 flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" clip-rule="evenodd"/>
+                                </svg>
+                                {{ $pendingGrades ?? 0 }} pending
                             </p>
                         </div>
-                        <div class="h-14 w-14 bg-gradient-to-br from-orange-500 to-yellow-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <svg class="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        <div class="bg-gradient-to-br from-purple-400 to-purple-600 p-3 rounded-2xl group-hover:scale-110 transition-transform duration-200">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
                             </svg>
                         </div>
                     </div>
-                    <div class="mt-4 flex items-center">
-                        <span class="flex items-center text-xs text-orange-600 bg-orange-50 px-2 py-1 rounded-full">
-                            <svg class="h-3 w-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="card-base card-hover group">
+                <div class="p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600 mb-1">Messages</p>
+                            <p class="text-3xl font-bold text-gray-900">{{ $unreadMessages ?? 0 }}</p>
+                            <p class="text-sm text-orange-600 mt-2 flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                </svg>
+                                Unread messages
+                            </p>
+                        </div>
+                        <div class="bg-gradient-to-br from-orange-400 to-orange-600 p-3 rounded-2xl group-hover:scale-110 transition-transform duration-200">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
                             </svg>
-                            Assigned
-                        </span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Left Column - Main Content -->
-            <div class="lg:col-span-2 space-y-8">
-                <!-- Today's Schedule -->
-                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
-                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 px-6 py-4">
-                        <h2 class="text-xl font-bold text-white flex items-center">
-                            <svg class="h-6 w-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+    <!-- Main Dashboard Content -->
+    <div class="px-6 grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+        <!-- Today's Schedule -->
+        <div class="lg:col-span-2">
+            <div class="card-base">
+                <div class="p-6 border-b border-gray-100">
+                    <div class="flex items-center justify-between">
+                        <h3 class="heading-4 flex items-center">
+                            <svg class="w-6 h-6 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                             Today's Schedule
-                        </h2>
-                        <p class="text-indigo-100 text-sm mt-1">{{ now()->format('l, F j, Y') }}</p>
-                    </div>
-                    <div class="p-6">
-                        @if($upcomingClasses->count() > 0)
-                            <div class="space-y-4">
-                                @foreach($upcomingClasses as $class)
-                                <div class="group relative p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-200 hover:shadow-md transition-all duration-300">
-                                    <div class="flex items-center justify-between">
-                                        <div class="flex items-center space-x-4">
-                                            <div class="h-12 w-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
-                                                {{ $class->start_time ? date('H:i', strtotime($class->start_time)) : '--' }}
-                                            </div>
-                                            <div>
-                                                <h3 class="font-semibold text-gray-900 group-hover:text-indigo-600 transition-colors">
-                                                    {{ $class->subject->name ?? 'Subject' }}
-                                                </h3>
-                                                <p class="text-sm text-gray-600">{{ $class->class->name ?? 'Class' }}</p>
-                                                <p class="text-xs text-gray-500">
-                                                    {{ $class->start_time ? date('g:i A', strtotime($class->start_time)) : '' }} - 
-                                                    {{ $class->end_time ? date('g:i A', strtotime($class->end_time)) : '' }}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="flex items-center space-x-2">
-                                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                                <svg class="h-3 w-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                                </svg>
-                                                Upcoming
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                                @endforeach
-                            </div>
-                        @else
-                            <div class="text-center py-12">
-                                <div class="h-20 w-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                    <svg class="h-10 w-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                    </svg>
-                                </div>
-                                <h3 class="text-lg font-medium text-gray-900 mb-2">No upcoming classes</h3>
-                                <p class="text-gray-500 mb-4">You have no remaining classes scheduled for today.</p>
-                                <a href="{{ route('teacher.timetable') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-indigo-600 bg-indigo-50 hover:bg-indigo-100 transition-colors">
-                                    View Full Timetable
-                                </a>
-                            </div>
-                        @endif
+                        </h3>
+                        <span class="text-sm text-gray-500">{{ now()->format('l, F j') }}</span>
                     </div>
                 </div>
+                <div class="p-6">
+                    @if(isset($todaySchedule) && count($todaySchedule) > 0)
+                        <div class="space-y-4">
+                            @foreach($todaySchedule as $schedule)
+                            <div class="flex items-center p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-100 hover:shadow-md transition-all duration-200">
+                                <div class="flex-shrink-0">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center text-white font-bold">
+                                        {{ date('H:i', strtotime($schedule->start_time)) }}
+                                    </div>
+                                </div>
+                                <div class="ml-4 flex-1">
+                                    <h4 class="font-semibold text-gray-900">{{ $schedule->subject->name ?? 'Subject' }}</h4>
+                                    <p class="text-sm text-gray-600">{{ $schedule->class->name ?? 'Class' }} • Room {{ $schedule->room ?? 'TBA' }}</p>
+                                    <div class="flex items-center mt-2">
+                                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">
+                                            {{ date('H:i', strtotime($schedule->start_time)) }} - {{ date('H:i', strtotime($schedule->end_time)) }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    <a href="#" class="text-blue-600 hover:text-blue-800 transition-colors duration-200">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <div class="text-center py-8">
+                            <div class="bg-gray-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <p class="text-gray-500">No classes scheduled for today</p>
+                            <p class="text-sm text-gray-400 mt-1">Enjoy your free day!</p>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
 
-                <!-- Recent Grades -->
-                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
-                    <div class="bg-gradient-to-r from-green-500 to-emerald-600 px-6 py-4">
-                        <h2 class="text-xl font-bold text-white flex items-center">
-                            <svg class="h-6 w-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                            Recent Grades Entered
-                        </h2>
-                        <p class="text-green-100 text-sm mt-1">Latest grade entries and assessments</p>
-                    </div>
-                    <div class="p-6">
-                        @if($recentGrades->count() > 0)
-                            <div class="space-y-3">
-                                @foreach($recentGrades->take(5) as $grade)
-                                <div class="flex items-center p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
-                                    <div class="h-10 w-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center">
-                                        <span class="text-white font-bold text-sm">{{ $grade->grade ?? 'N/A' }}</span>
-                                    </div>
-                                    <div class="ml-4 flex-1">
-                                        <h4 class="font-medium text-gray-900">{{ $grade->student->user->name ?? 'Student' }}</h4>
-                                        <p class="text-sm text-gray-600">
-                                            {{ $grade->subject->name ?? 'Subject' }} • {{ $grade->assessmentType->name ?? 'Assessment' }}
-                                        </p>
-                                    </div>
-                                    <div class="text-right">
-                                        <span class="text-xs text-gray-500">{{ $grade->created_at->diffForHumans() }}</span>
-                                    </div>
-                                </div>
-                                @endforeach
+        <!-- Quick Actions & Classes -->
+        <div class="space-y-6">
+            <!-- Quick Actions -->
+            <div class="card-base">
+                <div class="p-6 border-b border-gray-100">
+                    <h3 class="heading-4">Quick Actions</h3>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <a href="{{ route('grades.create') }}" class="flex flex-col items-center p-4 rounded-xl hover:bg-purple-50 transition-colors duration-200 group">
+                            <div class="bg-purple-100 p-3 rounded-full group-hover:bg-purple-200 transition-colors duration-200">
+                                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                                </svg>
                             </div>
-                            <div class="mt-6 text-center">
-                                <a href="{{ route('teacher.grades.index') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-green-600 bg-green-50 hover:bg-green-100 transition-colors">
-                                    View All Grades
-                                    <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                                    </svg>
-                                </a>
+                            <span class="text-sm font-medium text-gray-900 mt-2 text-center">Add Grades</span>
+                        </a>
+
+                        <a href="{{ route('teacher.communications.create') }}" class="flex flex-col items-center p-4 rounded-xl hover:bg-blue-50 transition-colors duration-200 group">
+                            <div class="bg-blue-100 p-3 rounded-full group-hover:bg-blue-200 transition-colors duration-200">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                                </svg>
                             </div>
-                        @else
-                            <div class="text-center py-8">
-                                <div class="h-16 w-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                    <svg class="h-8 w-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                    </svg>
-                                </div>
-                                <h3 class="text-lg font-medium text-gray-900 mb-2">No recent grades</h3>
-                                <p class="text-gray-500 mb-4">Start entering grades for your students.</p>
-                                <a href="{{ route('teacher.grades.create') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-green-600 bg-green-50 hover:bg-green-100 transition-colors">
-                                    Enter Grades
-                                </a>
+                            <span class="text-sm font-medium text-gray-900 mt-2 text-center">Send Message</span>
+                        </a>
+
+                        <a href="{{ route('teachers.attendance.index') }}" class="flex flex-col items-center p-4 rounded-xl hover:bg-emerald-50 transition-colors duration-200 group">
+                            <div class="bg-emerald-100 p-3 rounded-full group-hover:bg-emerald-200 transition-colors duration-200">
+                                <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
                             </div>
-                        @endif
+                            <span class="text-sm font-medium text-gray-900 mt-2 text-center">Take Attendance</span>
+                        </a>
+
+                        <a href="{{ route('analytics.dashboard') }}" class="flex flex-col items-center p-4 rounded-xl hover:bg-orange-50 transition-colors duration-200 group">
+                            <div class="bg-orange-100 p-3 rounded-full group-hover:bg-orange-200 transition-colors duration-200">
+                                <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-medium text-gray-900 mt-2 text-center">View Analytics</span>
+                        </a>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Column - Sidebar -->
-            <div class="space-y-6">
-                <!-- Quick Actions -->
-                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
-                    <div class="bg-gradient-to-r from-purple-500 to-pink-600 px-6 py-4">
-                        <h2 class="text-lg font-bold text-white">Quick Actions</h2>
-                    </div>
-                    <div class="p-6">
-                        <div class="grid grid-cols-1 gap-3">
-                            <a href="{{ route('teacher.grades.create') }}" class="group flex items-center p-4 border border-gray-200 rounded-xl hover:border-indigo-300 hover:bg-indigo-50 transition-all duration-300">
-                                <div class="h-10 w-10 bg-indigo-500 rounded-lg flex items-center justify-center group-hover:bg-indigo-600 transition-colors">
-                                    <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                                    </svg>
-                                </div>
-                                <span class="ml-3 font-medium text-gray-900 group-hover:text-indigo-600">Enter Grades</span>
-                            </a>
-                            
-                            <a href="{{ route('teacher.classes') }}" class="group flex items-center p-4 border border-gray-200 rounded-xl hover:border-blue-300 hover:bg-blue-50 transition-all duration-300">
-                                <div class="h-10 w-10 bg-blue-500 rounded-lg flex items-center justify-center group-hover:bg-blue-600 transition-colors">
-                                    <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                                    </svg>
-                                </div>
-                                <span class="ml-3 font-medium text-gray-900 group-hover:text-blue-600">My Classes</span>
-                            </a>
-                            
-                            <a href="{{ route('teacher.subjects') }}" class="group flex items-center p-4 border border-gray-200 rounded-xl hover:border-green-300 hover:bg-green-50 transition-all duration-300">
-                                <div class="h-10 w-10 bg-green-500 rounded-lg flex items-center justify-center group-hover:bg-green-600 transition-colors">
-                                    <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                                    </svg>
-                                </div>
-                                <span class="ml-3 font-medium text-gray-900 group-hover:text-green-600">My Subjects</span>
-                            </a>
-                            
-                            <a href="{{ route('teacher.students.index') }}" class="group flex items-center p-4 border border-gray-200 rounded-xl hover:border-purple-300 hover:bg-purple-50 transition-all duration-300">
-                                <div class="h-10 w-10 bg-purple-500 rounded-lg flex items-center justify-center group-hover:bg-purple-600 transition-colors">
-                                    <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
-                                    </svg>
-                                </div>
-                                <span class="ml-3 font-medium text-gray-900 group-hover:text-purple-600">My Students</span>
-                            </a>
-                        </div>
-                    </div>
+            <!-- My Classes -->
+            <div class="card-base">
+                <div class="p-6 border-b border-gray-100">
+                    <h3 class="heading-4">My Classes</h3>
                 </div>
-
-                <!-- Profile Status -->
-                @if($needsProfileCompletion ?? false)
-                <div class="bg-gradient-to-br from-yellow-50 to-orange-50 border border-yellow-200 rounded-2xl p-6">
-                    <div class="flex items-start">
-                        <div class="flex-shrink-0">
-                            <svg class="h-8 w-8 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L2.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
-                            </svg>
-                        </div>
-                        <div class="ml-3">
-                            <h3 class="text-lg font-medium text-yellow-800 mb-2">Complete Your Profile</h3>
-                            <p class="text-sm text-yellow-700 mb-4">
-                                Please complete your teacher profile to access all features and improve your dashboard experience.
-                            </p>
-                            <a href="{{ route('teacher.profile.complete') }}" class="inline-flex items-center px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition-colors text-sm font-medium">
-                                Complete Profile
-                                <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                @endif
-
-                <!-- Security Status -->
-                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
-                    <div class="bg-gradient-to-r from-emerald-500 to-teal-600 px-6 py-4">
-                        <h2 class="text-lg font-bold text-white">Security Status</h2>
-                    </div>
-                    <div class="p-6">
-                        <div class="space-y-4">
-                            <div class="flex items-center">
-                                <div class="h-8 w-8 bg-green-100 rounded-full flex items-center justify-center">
-                                    <svg class="h-4 w-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                <div class="p-6">
+                    @if(count($myClasses) > 0)
+                        <div class="space-y-3">
+                            @foreach($myClasses->take(4) as $class)
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors duration-200">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">
+                                        {{ substr($class->name, 0, 2) }}
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">{{ $class->name }}</p>
+                                        <p class="text-xs text-gray-500">{{ $class->students_count ?? 0 }} students</p>
+                                    </div>
+                                </div>
+                                <a href="{{ route('teachers.classes', $class->id) }}" class="text-indigo-600 hover:text-indigo-800 transition-colors duration-200">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                                     </svg>
-                                </div>
-                                <span class="ml-3 text-sm text-gray-700">Account Active</span>
+                                </a>
                             </div>
-                            
-                            <div class="flex items-center">
-                                <div class="h-8 w-8 bg-green-100 rounded-full flex items-center justify-center">
-                                    <svg class="h-4 w-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                    </svg>
-                                </div>
-                                <span class="ml-3 text-sm text-gray-700">Secure Session</span>
-                            </div>
-                            
-                            <div class="flex items-center">
-                                <div class="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center">
-                                    <svg class="h-4 w-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                                    </svg>
-                                </div>
-                                <span class="ml-3 text-sm text-gray-700">Data Protected</span>
-                            </div>
-                            
-                            <div class="pt-4 border-t border-gray-100">
-                                <div class="text-xs text-gray-500">
-                                    Last security check: {{ now()->format('M j, g:i A') }}
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
-                    </div>
+                        @if(count($myClasses) > 4)
+                            <div class="mt-4 text-center">
+                                <a href="{{ route('teachers.my-classes') }}" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">
+                                    View All Classes ({{ count($myClasses) }})
+                                </a>
+                            </div>
+                        @endif
+                    @else
+                        <div class="text-center py-4">
+                            <p class="text-gray-500 text-sm">No classes assigned yet</p>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
     </div>
 </div>
-@endsection
 
-@section('scripts')
+@push('scripts')
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Auto-refresh dashboard data every 10 minutes
-    setInterval(function() {
-        if (!document.hidden) {
-            // Check for updates without full reload
-            fetch(window.location.href, {
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest'
-                }
-            });
-        }
-    }, 600000);
-
-    // Activity tracking
-    let lastActivity = Date.now();
-    
-    ['click', 'keypress', 'scroll', 'mousemove'].forEach(event => {
-        document.addEventListener(event, function() {
-            lastActivity = Date.now();
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animate elements on load
+        const animateElements = document.querySelectorAll('.card-base, .glass');
+        animateElements.forEach((element, index) => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            setTimeout(() => {
+                element.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                element.style.opacity = '1';
+                element.style.transform = 'translateY(0)';
+            }, index * 100);
         });
-    });
 
-    // Inactivity warning
-    setInterval(function() {
-        const inactive = Date.now() - lastActivity;
-        if (inactive > 1800000 && !document.querySelector('.inactivity-warning')) { // 30 minutes
-            const warning = document.createElement('div');
-            warning.className = 'inactivity-warning fixed top-4 right-4 bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded-lg shadow-lg z-50 max-w-sm';
-            warning.innerHTML = `
-                <div class="flex items-center">
-                    <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L2.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
-                    </svg>
-                    <span>You've been inactive. Your session will expire soon.</span>
-                </div>
-            `;
-            document.body.appendChild(warning);
-            
-            setTimeout(() => warning.remove(), 10000);
+        // Add time-based greeting
+        const now = new Date();
+        const hour = now.getHours();
+        let greeting = 'Good day';
+        let icon = '☀️';
+
+        if (hour < 12) {
+            greeting = 'Good morning';
+            icon = '🌅';
+        } else if (hour < 18) {
+            greeting = 'Good afternoon';
+            icon = '☀️';
+        } else {
+            greeting = 'Good evening';
+            icon = '🌅';
         }
-    }, 60000);
 
-    // Smooth animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll('.bg-white').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
+        // Update the greeting if element exists
+        const greetingElement = document.querySelector('h1');
+        if (greetingElement && greetingElement.textContent.includes('Good')) {
+            greetingElement.innerHTML = greetingElement.innerHTML.replace(/Good (Morning|Afternoon|Evening)/, greeting);
+        }
     });
-});
 </script>
-@endsection 
+@endpush
+@endsection
